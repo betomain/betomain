@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<div class="row" style="justify-content:space-between"><div><h1>Hoje</h1>
+<div class="sub">O agente caça startups, escreve, envia e responde. Próximo ciclo: <span class="green" data-utc="{{ next_cycle }}">{{ next_cycle or '—' }}</span></div></div>
+<form method="post" action="/cycle"><button class="primary">Rodar ciclo agora</button></form></div>
+<div class="grid">
+ <div class="card kpi"><small>Startups achadas</small><div>{{ stats.companies }}</div><span class="muted">{{ stats.qualified }} qualificadas</span></div>
+ <div class="card kpi"><small>E-mails enviados</small><div>{{ stats.sent }}</div><span class="muted">{{ stats.sent_today }} novos hoje / {{ settings.daily_send_limit }}</span></div>
+ <div class="card kpi"><small>Conversas</small><div class="green">{{ stats.conversations }}</div><span class="muted">{{ stats.meetings }} reuniões</span></div>
+ <div class="card kpi"><small>Esperando você</small><div class="yellow">{{ stats.waiting_you }}</div><a href="/outbox" class="muted">abrir outbox →</a></div>
+</div>
+{% if hot %}<div class="card"><b>🔥 Responderam</b><table>{% for c in hot %}<tr><td><a href="/companies/{{ c.id }}">{{ c.name }}</a></td><td><span class="tag hot">{{ c.status }}</span></td><td class="muted">{{ c.contact_name }} {{ c.contact_email }}</td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><b>Atividade</b><div class="log">{% for a in activity %}<div class="{{ a.level }}"><span class="muted" data-utc="{{ a.at }}">{{ a.at }}</span> · {{ a.text }}</div>{% else %}<div class="muted">Nada ainda. Clique em “Rodar ciclo agora”.</div>{% endfor %}</div></div>
+<script>document.querySelectorAll('[data-utc]').forEach(e=>{if(e.dataset.utc){const d=new Date(e.dataset.utc);if(!isNaN(d))e.textContent=d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}})</script>
+{% endblock %}

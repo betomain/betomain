@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Empresas</h1><div class="sub">Ordenadas por nota de encaixe (0-100).</div>
+<div class="row" style="margin-bottom:12px">{% for s in ['','new','qualified','contacted','replied','meeting','partner','researched','lost','disqualified','do_not_contact'] %}<a class="tag {{ 'hot' if s==status }}" href="/companies?status={{ s }}">{{ s or 'todas' }}</a>{% endfor %}</div>
+<div class="card"><table><tr><th></th><th>Empresa</th><th>Sinais</th><th>Contato</th><th>Status</th></tr>
+{% for c in rows %}<tr>
+<td>{% if c.score is not none %}<span class="score {{ 'high' if c.score>=75 else 'mid' if c.score>=60 }}">{{ c.score }}</span>{% endif %}</td>
+<td><a href="/companies/{{ c.id }}"><b>{{ c.name }}</b></a><br><span class="muted">{{ c.domain }} · {{ c.category }}</span></td>
+<td class="muted">{{ c.hook or c.score_reason or '' }}</td>
+<td>{{ c.contact_name or '' }}<br><span class="muted">{{ c.contact_email or '—' }}</span> {% if c.email_verified %}<span class="tag ok">✓ público</span>{% endif %}</td>
+<td><span class="tag">{{ c.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="muted">Nenhuma empresa ainda.</td></tr>{% endfor %}</table></div>
+{% endblock %}

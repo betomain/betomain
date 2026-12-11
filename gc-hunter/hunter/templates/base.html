@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC Hunter · {{ active }}</title>
+<style>
+:root{--bg:#0d0d0e;--panel:#151517;--line:#26262a;--muted:#8a8a92;--text:#ececef;--accent:#ff5a1f;--green:#3ddc84;--yellow:#f5c542;--red:#ff4d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Inter,Segoe UI,sans-serif;display:flex;min-height:100vh}
+a{color:inherit}nav{width:210px;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:22px}.logo b{background:var(--accent);color:#000;border-radius:5px;padding:0 6px}
+nav small{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.08em;display:block;margin:16px 0 6px}
+nav a{display:flex;justify-content:space-between;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:7px}
+nav a.on,nav a:hover{background:#1f1f22;color:var(--text)}nav a.on{box-shadow:inset 2px 0 var(--accent)}
+.pill{font-size:11px;background:var(--accent);color:#000;border-radius:9px;padding:0 6px;font-weight:700}
+.status{margin-top:24px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+main{flex:1;padding:26px 34px;max-width:1150px}h1{margin:0 0 4px;font-size:24px}.sub{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.kpi small{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.08em}.kpi div{font-size:30px;font-weight:700}
+.green{color:var(--green)}.yellow{color:var(--yellow)}.orange{color:var(--accent)}.red{color:var(--red)}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500;font-size:12px}
+.tag{display:inline-block;font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin:2px 3px 2px 0;color:var(--muted)}
+.tag.hot{border-color:var(--accent);color:var(--accent)}.tag.ok{border-color:var(--green);color:var(--green)}
+.score{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+.score.high{border-color:var(--green)}.score.mid{border-color:var(--yellow)}
+button,.btn{background:#222226;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;font:inherit;text-decoration:none}
+button.primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}button.ok{border-color:var(--green);color:var(--green)}button.no{color:var(--red)}
+input,textarea,select{width:100%;background:#0f0f11;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+textarea{min-height:150px}.row{display:flex;gap:8px;align-items:center}.log{font:12px ui-monospace,monospace}
+.log .good{color:var(--green)}.log .warn{color:var(--yellow)}.bubble{padding:10px 12px;border-radius:10px;margin:8px 0;max-width:80%;white-space:pre-wrap}
+.bubble.out{background:#2a1810;border:1px solid #4a2412;margin-left:auto}.bubble.in{background:#10261a;border:1px solid #1c4a2f}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><b>G</b> GC Hunter</div>
+  <small>Hoje</small>
+  <a href="/" class="{{ 'on' if active=='today' }}">Hoje</a>
+  <a href="/outbox" class="{{ 'on' if active=='outbox' }}">Outbox {% if stats.waiting_you %}<span class="pill">{{ stats.waiting_you }}</span>{% endif %}</a>
+  <a href="/conversations" class="{{ 'on' if active=='conversations' }}">Conversas</a>
+  <small>Pipeline</small>
+  <a href="/discover" class="{{ 'on' if active=='discover' }}">Descobrir</a>
+  <a href="/companies" class="{{ 'on' if active in ('companies','company') }}">Empresas</a>
+  <small>Sistema</small>
+  <a href="/settings" class="{{ 'on' if active=='settings' }}">Ajustes</a>
+  <div class="status"><span class="dot"></span>rodando · a cada {{ settings.cycle_minutes }} min<br>
+  modo: <b class="{{ 'orange' if autopilot else 'yellow' }}">{{ 'autopilot' if autopilot else 'aprovação' }}</b>
+  {% if not settings.email_ready %}<br><span class="red">e-mail não configurado</span>{% endif %}</div>
+</nav>
+<main>{% block body %}{% endblock %}</main>
+</body></html>

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Conversas</h1><div class="sub">Quem respondeu. O agente lê, entende a intenção e prepara a resposta levando pra reunião.</div>
+{% for c in rows %}<div class="card"><div class="row" style="justify-content:space-between"><a href="/companies/{{ c.id }}"><b>{{ c.name }}</b></a><span class="tag hot">{{ c.status }}</span></div>
+{% for m in threads[c.id] %}<div class="bubble {{ m.direction }}"><div class="muted" style="font-size:11px">{{ 'nós' if m.direction=='out' else c.contact_name or 'eles' }} · {{ m.status }}{% if m.intent %} · {{ m.intent }}{% endif %}</div>{{ m.body }}</div>{% endfor %}
+</div>{% else %}<div class="card muted">Ninguém respondeu ainda.</div>{% endfor %}
+{% endblock %}

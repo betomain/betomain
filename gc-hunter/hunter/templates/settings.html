@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Ajustes</h1><div class="sub">Modo de envio, perfil aprendido e limites.</div>
+<form class="card" method="post" action="/settings/autopilot"><b>Modo</b>
+<p>{% if autopilot %}<span class="orange">Autopilot ligado</span>: o agente aprova e envia sozinho os e-mails com endereço achado publicamente. Os demais esperam você.{% else %}<span class="yellow">Aprovação</span>: nenhum e-mail sai sem você clicar em Aprovar.{% endif %}</p>
+<button class="{{ 'no' if autopilot else 'primary' }}">{{ 'Desligar autopilot' if autopilot else 'Ligar autopilot' }}</button></form>
+<form class="card" method="post" action="/settings/train"><b>Aprender com o site</b><p class="muted">Você passa o site, ele aprende o que vocês vendem e quem é o cliente ideal.</p>
+<div class="row"><input name="site" value="{{ settings.company_site }}"><button class="primary">Aprender</button></div></form>
+<div class="card"><b>Limites</b><p class="muted">Ciclo a cada {{ settings.cycle_minutes }} min · até {{ settings.daily_send_limit }} e-mails novos/dia · envia entre {{ settings.send_hours }}h (seg-sex) · nota mínima {{ settings.min_score }} · follow-ups nos dias {{ settings.followup_days|join(', ') }} · e-mail: {{ settings.email_user or 'não configurado' }}<br>Mude no arquivo .env e reinicie.</p></div>
+<div class="card"><b>Perfil atual · {{ profile.company }}</b><p>{{ profile.offer }}</p><p class="muted">{{ profile.ideal_customer }}</p>
+<b>Categorias</b><div>{% for x in profile.categories %}<span class="tag">{{ x }}</span>{% endfor %}</div>
+<b>Sinais de compra</b><div>{% for x in profile.buying_signals %}<span class="tag ok">{{ x }}</span>{% endfor %}</div>
+<b>Não abordar</b><div>{% for x in profile.disqualifiers %}<span class="tag hot">{{ x }}</span>{% endfor %}</div>
+<b>Cases</b><table>{% for k in profile.cases %}<tr><td><b>{{ k.brand }}</b><br><span class="muted">{{ k.site }}</span></td><td>{{ k.product }}</td><td class="muted">{{ k.video_idea }}</td></tr>{% endfor %}</table></div>
+{% endblock %}
