@@ -1,9 +1,9 @@
 """Uso:
-  python -m hunter web                 # painel + agente rodando a cada 15 min (http://127.0.0.1:5555)
+  python -m hunter web                 # painel (http://127.0.0.1:5555); manual por padrão
   python -m hunter train [site]        # aprende o que a empresa vende
   python -m hunter discover [n] [foco] # procura startups agora
   python -m hunter cycle               # roda um ciclo e sai
-  python -m hunter run                 # só o agente, sem painel
+  python -m hunter run                 # só o agente, sem painel, a cada 15 min (até Ctrl+C)
 """
 import sys
 
@@ -25,7 +25,7 @@ def main(argv: list[str]):
     elif cmd == "cycle":
         agent.cycle()
     elif cmd == "run":
-        agent.run_forever()
+        agent.run_forever(force=True)
     else:
         print(__doc__)
 

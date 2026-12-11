@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block body %}
 <div class="row" style="justify-content:space-between"><div><h1>Hoje</h1>
-<div class="sub">O agente caça startups, escreve, envia e responde. Próximo ciclo: <span class="green" data-utc="{{ next_cycle }}">{{ next_cycle or '—' }}</span></div></div>
+<div class="sub">O agente caça startups, escreve, envia e responde. {% if auto_loop %}Próximo ciclo: <span class="green" data-utc="{{ next_cycle }}">{{ next_cycle or '—' }}</span>{% else %}<span class="yellow">Modo manual:</span> só roda quando você clicar no botão.{% endif %}</div></div>
 <form method="post" action="/cycle"><button class="primary">Rodar ciclo agora</button></form></div>
 <div class="grid">
  <div class="card kpi"><small>Startups achadas</small><div>{{ stats.companies }}</div><span class="muted">{{ stats.qualified }} qualificadas</span></div>

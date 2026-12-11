@@ -1,6 +1,9 @@
 {% extends "base.html" %}{% block body %}
 <h1>Ajustes</h1><div class="sub">Modo de envio, perfil aprendido e limites.</div>
-<form class="card" method="post" action="/settings/autopilot"><b>Modo</b>
+<form class="card" method="post" action="/settings/auto-loop"><b>Quando o agente roda</b>
+<p>{% if auto_loop %}<span class="orange">Automático</span>: roda um ciclo a cada {{ settings.cycle_minutes }} min enquanto este painel estiver aberto.{% else %}<span class="yellow">Manual</span>: o agente fica parado e só roda quando você clica em “Rodar ciclo agora” na página Hoje.{% endif %}</p>
+<button class="{{ 'no' if auto_loop else 'primary' }}">{{ 'Voltar pro manual' if auto_loop else 'Ligar modo automático' }}</button></form>
+<form class="card" method="post" action="/settings/autopilot"><b>Envio</b>
 <p>{% if autopilot %}<span class="orange">Autopilot ligado</span>: o agente aprova e envia sozinho os e-mails com endereço achado publicamente. Os demais esperam você.{% else %}<span class="yellow">Aprovação</span>: nenhum e-mail sai sem você clicar em Aprovar.{% endif %}</p>
 <button class="{{ 'no' if autopilot else 'primary' }}">{{ 'Desligar autopilot' if autopilot else 'Ligar autopilot' }}</button></form>
 <form class="card" method="post" action="/settings/train"><b>Aprender com o site</b><p class="muted">Você passa o site, ele aprende o que vocês vendem e quem é o cliente ideal.</p>

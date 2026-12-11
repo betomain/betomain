@@ -118,12 +118,32 @@ def cycle():
         _step("enviar fila", send_queue)
         db.log("Dormindo até o próximo ciclo.")
     finally:
-        db.kv_set("next_cycle_at", (datetime.now(timezone.utc) + timedelta(minutes=settings.cycle_minutes)).isoformat(timespec="seconds"))
+        nxt = ""
+        if auto_loop_on():
+            nxt = (datetime.now(timezone.utc) + timedelta(minutes=settings.cycle_minutes)).isoformat(timespec="seconds")
+        db.kv_set("next_cycle_at", nxt)
         _cycle_lock.release()
 
 
-def run_forever(stop: threading.Event | None = None):
+def auto_loop_on() -> bool:
+    return bool(db.kv_get("auto_loop", settings.auto_loop))
+
+
+def run_forever(stop: threading.Event | None = None, force: bool = False):
+    """Roda um ciclo a cada CYCLE_MINUTES, mas só enquanto o modo automático estiver ligado.
+
+    `force=True` (comando `run`) ignora o interruptor e roda sempre.
+    """
     stop = stop or threading.Event()
     while not stop.is_set():
-        cycle()
-        stop.wait(settings.cycle_minutes * 60)
+        if force or auto_loop_on():
+            cycle()
+        else:
+            db.kv_set("next_cycle_at", "")
+        # acorda a cada minuto pra perceber se o modo automático foi ligado/desligado
+        waited = 0
+        while waited < settings.cycle_minutes * 60 and not stop.is_set():
+            stop.wait(60)
+            waited += 60
+            if not force and not auto_loop_on():
+                break
