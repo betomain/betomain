@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="row" style="justify-content:space-between"><div><h1>{{ c.name }}</h1><div class="sub"><a href="{{ c.website or 'https://'+c.domain }}" target="_blank">{{ c.domain }}</a> · {{ c.category }} · <span class="tag">{{ c.status }}</span></div></div>
+{% if c.score is not none %}<span class="score {{ 'high' if c.score>=75 else 'mid' if c.score>=60 }}" style="width:56px;height:56px;font-size:20px">{{ c.score }}</span>{% endif %}</div>
+<div class="card"><b>O que faz</b><p>{{ c.description }}</p><b>Gancho</b><p class="orange">{{ c.hook or '—' }}</p><b>Por que essa nota</b><p class="muted">{{ c.score_reason }}</p>
+<b>Sinais</b><div>{% for s in c.signals_list %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+<p class="muted">Instagram: {{ c.instagram or '—' }} · TikTok: {{ c.tiktok or '—' }} · achada em: {{ c.source or '—' }}</p></div>
+<form class="card" method="post" action="/companies/{{ c.id }}/update"><b>Contato</b>
+<div class="row" style="margin-top:8px"><input name="contact_name" value="{{ c.contact_name or '' }}" placeholder="Nome"><input name="contact_email" value="{{ c.contact_email or '' }}" placeholder="e-mail">
+<select name="status" style="width:180px"><option value="">(manter status)</option>{% for s in ['qualified','contacted','meeting','partner','lost','do_not_contact'] %}<option>{{ s }}</option>{% endfor %}</select><button>Salvar</button></div>
+<div class="muted">{{ c.contact_role or '' }} {% if c.email_source %}· e-mail achado em <a href="{{ c.email_source }}" target="_blank">{{ c.email_source }}</a>{% else %}· e-mail não confirmado publicamente{% endif %}</div></form>
+<div class="row"><form method="post" action="/companies/{{ c.id }}/research"><button>Pesquisar de novo</button></form>
+<form method="post" action="/companies/{{ c.id }}/write"><button class="primary">Escrever e-mail</button></form></div>
+{% if c.instagram_dm %}<div class="card" style="margin-top:12px"><b>DM pro Instagram</b> <span class="muted">(mande manualmente)</span><pre>{{ c.instagram_dm }}</pre></div>{% endif %}
+<div class="card" style="margin-top:12px"><b>Conversa</b>{% for m in thread %}<div class="bubble {{ m.direction }}"><div class="muted" style="font-size:11px">{{ m.kind }} · {{ m.status }} {% if m.intent %}· {{ m.intent }}{% endif %}</div><b>{{ m.subject }}</b>
+{{ m.body }}</div>{% else %}<div class="muted">Sem mensagens.</div>{% endfor %}</div>
+{% endblock %}

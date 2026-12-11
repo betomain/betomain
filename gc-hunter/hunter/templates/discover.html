@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Descobrir</h1><div class="sub">Startups do tipo Oddi, BuscaX e GradedShop — apps de consumo com público jovem e produto que rende vídeo.</div>
+<form class="card" method="post" action="/discover/run">
+ <div class="row"><input name="focus" placeholder="Foco opcional: ex. 'apps de IA lançados em 2026', 'lojas de cartas colecionáveis', 'apps de namoro'">
+ <input name="n" type="number" value="{{ settings.discover_batch }}" style="width:90px"><button class="primary">Procurar</button></div>
+ <div class="muted" style="margin-top:8px">Roda em segundo plano (1-3 min). Os resultados aparecem em Empresas e na atividade.</div>
+</form>
+{% if queries %}<div class="card"><b>Últimas buscas</b><div>{% for q in queries %}<span class="tag">{{ q }}</span>{% endfor %}</div></div>{% endif %}
+<div class="card"><b>Achadas recentemente</b><table><tr><th>Empresa</th><th>Categoria</th><th>Por que combina</th><th>Status</th></tr>
+{% for c in recent %}<tr><td><a href="/companies/{{ c.id }}">{{ c.name }}</a><br><span class="muted">{{ c.domain }}</span></td><td>{{ c.category }}</td><td class="muted">{{ c.score_reason or '' }}</td><td><span class="tag">{{ c.status }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}

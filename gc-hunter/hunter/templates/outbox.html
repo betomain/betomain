@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Outbox</h1><div class="sub">{% if autopilot %}Autopilot ligado: e-mails com endereço público saem sozinhos; o resto espera você.{% else %}Nada sai sem você aprovar. Bata o olho e aperte um botão.{% endif %}</div>
+{% for m in rows %}<form class="card" method="post">
+<div class="row" style="justify-content:space-between"><div><b>{{ m.name }}</b> <span class="muted">{{ m.domain }}</span> <span class="tag">{{ m.kind }}</span>
+{% if m.status=='approved' %}<span class="tag ok">aprovado · na fila</span>{% elif m.status=='failed' %}<span class="tag hot">falhou: {{ m.error }}</span>{% else %}<span class="tag hot">aguardando você</span>{% endif %}</div>
+{% if m.score is not none %}<span class="score {{ 'high' if m.score>=75 else 'mid' }}">{{ m.score }}</span>{% endif %}</div>
+{% if m.hook %}<div class="muted" style="margin:6px 0">gancho: <span class="orange">{{ m.hook }}</span></div>{% endif %}
+<div class="row" style="margin:8px 0"><span class="muted" style="width:60px">para</span><input name="to_email" value="{{ m.to_email or '' }}">{% if m.email_verified %}<span class="tag ok">✓&nbsp;público</span>{% else %}<span class="tag">palpite</span>{% endif %}</div>
+<div class="row" style="margin-bottom:8px"><span class="muted" style="width:60px">assunto</span><input name="subject" value="{{ m.subject }}"></div>
+<textarea name="body">{{ m.body }}</textarea>
+<div class="row" style="margin-top:10px"><button class="ok" formaction="/outbox/{{ m.id }}/approve">✓ Aprovar e enviar</button><button formaction="/outbox/{{ m.id }}/save">Salvar edição</button><button class="no" formaction="/outbox/{{ m.id }}/reject">✕ Rejeitar</button><a class="btn" href="/companies/{{ m.company_id }}">ver empresa</a></div>
+</form>{% else %}<div class="card muted">Outbox vazia. O agente coloca aqui os e-mails que escreveu.</div>{% endfor %}
+{% if sent %}<div class="card"><b>Enviados recentemente</b><table>{% for m in sent %}<tr><td>{{ m.name }}</td><td>{{ m.subject }}</td><td class="muted">{{ m.to_email }}</td><td class="muted">{{ m.sent_at }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}
