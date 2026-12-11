@@ -39,6 +39,8 @@ class Settings:
         default_factory=lambda: [int(x) for x in os.getenv("FOLLOWUP_DAYS", "4,9").split(",") if x.strip()]
     )
     autopilot: bool = _bool(os.getenv("AUTOPILOT"), False)
+    # AUTO_LOOP=false (padrão): modo manual, só roda quando você clica/roda um comando.
+    auto_loop: bool = _bool(os.getenv("AUTO_LOOP"), False)
     db_path: Path = ROOT / os.getenv("DB_PATH", "data/hunter.db")
 
     @property

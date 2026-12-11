@@ -7,7 +7,9 @@ Ele foi inspirado no Harvey (agente open source de vendas que roda no Claude) e 
 ![Hoje](docs/today.png)
 ![Outbox](docs/outbox.png)
 
-## Como funciona (a cada 15 minutos)
+## Como funciona (cada ciclo)
+
+Por padrão o agente fica em **modo manual**: ele só roda um ciclo quando você clica em **Rodar ciclo agora** ou roda `python -m hunter cycle`. Se quiser, ligue o **modo automático** em Ajustes, e ele roda um ciclo a cada 15 minutos enquanto o painel estiver aberto.
 
 1. **Acorda.**
 2. **Lê a caixa de entrada.** Quando alguém responde, ele entende a intenção (interessado, quer marcar, agora não, pediu pra parar, férias) e prepara a resposta com o seu link de agenda. Se pediram pra parar, a empresa nunca mais recebe nada.
@@ -43,18 +45,18 @@ cp .env.example .env        # preencha o .env
 
 ```bash
 python -m hunter train https://ugcbrazil.com   # (opcional) aprende com o site da agência
-python -m hunter web                           # painel em http://127.0.0.1:5555 + agente rodando
+python -m hunter web                           # painel em http://127.0.0.1:5555 (modo manual)
 ```
 
 Outros comandos:
 
 ```bash
 python -m hunter discover 15 "apps de IA lançados em 2026"   # procura agora, com foco
-python -m hunter cycle                                       # roda um ciclo e sai (bom pra cron)
-python -m hunter run                                         # só o agente, sem painel
+python -m hunter cycle                                       # roda um ciclo e sai
+python -m hunter run                                         # só o agente, sem painel, a cada 15 min até Ctrl+C
 ```
 
-Para deixar ligado 24h, rode `python -m hunter web` num servidor/VPS (ou num computador que fica ligado) com `tmux`, `systemd` ou similar.
+Nada roda escondido: o agente só funciona enquanto um desses comandos está aberto, e fechar o terminal (ou `Ctrl+C`) para tudo. Se um dia quiser deixar ligado direto, ligue o modo automático (em Ajustes ou com `AUTO_LOOP=true` no `.env`) e mantenha `python -m hunter web` aberto num computador ou servidor.
 
 ## Painel
 
@@ -65,7 +67,7 @@ Para deixar ligado 24h, rode `python -m hunter web` num servidor/VPS (ou num com
 | **Conversas** | Quem respondeu, com a intenção identificada |
 | **Descobrir** | Botão para procurar startups com um foco específico |
 | **Empresas** | Todas as empresas com nota, gancho, contato e status |
-| **Ajustes** | Autopilot, aprender com o site, perfil, cases e limites |
+| **Ajustes** | Modo manual/automático, autopilot, aprender com o site, perfil, cases e limites |
 
 ## Custos
 

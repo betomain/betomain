@@ -112,7 +112,6 @@ def test_strip_quoted():
 def test_dashboard_pages(env, monkeypatch):
     from fastapi.testclient import TestClient
     from hunter import db, web
-    monkeypatch.setattr(db, "kv_get", lambda k, d=None: False if k == "loop_enabled" else (d if d is not None else None))
     cid = db.upsert_company(name="Falafácil", website="https://falafacil.app", status="qualified", score=82,
                             signals=json.dumps(["TikTok com 4 posts"]), contact_email="ana@falafacil.app")
     db.add_message(company_id=cid, direction="out", kind="first", status="pending", to_email="ana@falafacil.app",
@@ -159,3 +158,34 @@ def test_claude_request_shape(env, monkeypatch):
     assert body["fallbacks"] == "default"
     assert "server-side-fallback-2026-07-01" in req.headers["anthropic-beta"]
     assert seen[1][1]["messages"][-1]["role"] == "assistant"  # retomou o turno pausado
+
+
+def test_manual_mode_default(env, monkeypatch):
+    """Por padrão o painel abre parado: nenhum ciclo roda sozinho."""
+    import threading
+    from fastapi.testclient import TestClient
+    from hunter import agent, db, web
+    calls = []
+    stop = threading.Event()
+    monkeypatch.setattr(agent, "cycle", lambda: (calls.append(1), stop.set()))
+    assert agent.auto_loop_on() is False
+
+    t = threading.Thread(target=agent.run_forever, args=(stop,))
+    t.start()
+    t.join(0.5)  # modo manual: fica esperando sem rodar ciclo
+    assert calls == []
+    stop.set()
+    t.join(2)
+    assert not t.is_alive()
+
+    stop.clear()
+    agent.run_forever(stop, force=True)  # comando `run` ignora o interruptor
+    assert calls == [1]
+
+    with TestClient(web.app) as client:
+        assert "manual" in client.get("/").text
+        client.post("/settings/auto-loop")
+        assert agent.auto_loop_on() is True
+        assert "automático" in client.get("/settings").text
+        client.post("/settings/auto-loop")
+    assert agent.auto_loop_on() is False

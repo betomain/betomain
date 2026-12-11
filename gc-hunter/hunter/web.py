@@ -17,8 +17,8 @@ _stop = threading.Event()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.init()
-    if db.kv_get("loop_enabled", True):
-        threading.Thread(target=agent.run_forever, args=(_stop,), daemon=True).start()
+    # O laço sempre existe, mas só roda ciclos se o modo automático estiver ligado.
+    threading.Thread(target=agent.run_forever, args=(_stop,), daemon=True).start()
     yield
     _stop.set()
 
@@ -32,6 +32,7 @@ def page(request: Request, name: str, **ctx):
         active=name,
         stats=db.stats(),
         autopilot=db.kv_get("autopilot", settings.autopilot),
+        auto_loop=agent.auto_loop_on(),
         next_cycle=db.kv_get("next_cycle_at", ""),
         settings=settings,
     )
@@ -147,6 +148,16 @@ def toggle_autopilot():
     db.kv_set("autopilot", not db.kv_get("autopilot", settings.autopilot))
     settings.autopilot = db.kv_get("autopilot")
     db.log(f"Autopilot {'LIGADO' if settings.autopilot else 'desligado'}.", "warn")
+    return RedirectResponse("/settings", 303)
+
+
+@app.post("/settings/auto-loop")
+def toggle_auto_loop():
+    on = not agent.auto_loop_on()
+    db.kv_set("auto_loop", on)
+    if not on:
+        db.kv_set("next_cycle_at", "")
+    db.log(f"Modo {'automático LIGADO: ciclo a cada ' + str(settings.cycle_minutes) + ' min' if on else 'manual: só roda quando você clicar'}.", "warn")
     return RedirectResponse("/settings", 303)
 
 

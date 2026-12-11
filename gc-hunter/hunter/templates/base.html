@@ -44,7 +44,7 @@ pre{white-space:pre-wrap;font:inherit;margin:0}
   <a href="/companies" class="{{ 'on' if active in ('companies','company') }}">Empresas</a>
   <small>Sistema</small>
   <a href="/settings" class="{{ 'on' if active=='settings' }}">Ajustes</a>
-  <div class="status"><span class="dot"></span>rodando · a cada {{ settings.cycle_minutes }} min<br>
+  <div class="status">{% if auto_loop %}<span class="dot"></span>automático · a cada {{ settings.cycle_minutes }} min{% else %}<span class="dot" style="background:var(--muted)"></span>manual · parado{% endif %}<br>
   modo: <b class="{{ 'orange' if autopilot else 'yellow' }}">{{ 'autopilot' if autopilot else 'aprovação' }}</b>
   {% if not settings.email_ready %}<br><span class="red">e-mail não configurado</span>{% endif %}</div>
 </nav>
