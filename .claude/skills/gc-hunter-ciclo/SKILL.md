@@ -21,14 +21,27 @@ O Claude faz tudo nesta sessão: acha startups, analisa, registra na planilha e 
 ## Passos
 
 1. **Ler a planilha** inteira e anotar quem já foi analisado. Nunca repetir uma startup.
-2. **Procurar startups novas** na web (WebSearch), por volta de 5 a 8 por ciclo, variando os ângulos
-   (rodadas recentes, lançamentos de apps, startups gringas chegando ao Brasil, colecionáveis, apps sociais).
-   Perfil: startups B2C brasileiras ou chegando ao Brasil, público jovem, produto que rende esquete viral
-   (como Oddi, BuscaX e GradedShop). Não abordar: apostas/cassino/caixas misteriosas, conteúdo adulto,
-   cigarro/vape, cripto especulativa, só B2B, gigantes com agência fixa.
+2. **Procurar startups novas** na web (WebSearch), por volta de 5 a 8 por ciclo.
+   **Regra principal: só entra startup parecida com um dos três cases, em que o produto vira a piada
+   (a virada) de uma esquete de humor.** Toda startup tem que caber em um destes tipos:
+   - **Tipo Oddi** (app que sopra inglês no ouvido; esquete "chegando numa mina"): app, quase sempre de IA,
+     que ajuda a pessoa na hora, numa situação social, e salva ou transforma um momento constrangedor
+     (tradução em tempo real, coach de conversa, IA que responde por você, idiomas, tutor que "sopra").
+   - **Tipo BuscaX** (acha perfis a partir de uma foto; esquete "fazendo estranhos se sentirem celebridade"):
+     app com efeito "como você sabia disso?!" sobre pessoas, vida social ou relacionamento, que dá pra
+     demonstrar com estranhos, amigos ou num date (busca, descoberta social, namoro com uma sacada).
+   - **Tipo GradedShop** (packs de cartas graduadas; esquete "eu pedi azeitona extra"): colecionáveis,
+     hobby e cultura geek, com momento de revelação ou unboxing de produto justo (cartas, figurinhas,
+     graduação, sneakers, retrô, anime).
+   Público jovem, brasileira ou chegando ao Brasil, porte de startup.
+   Fica de fora, mesmo que tenha público jovem: marca de produto físico comum (comida, bebida, roupa,
+   maquiagem, fone), fintech, mobilidade, estúdio de games antigo, app para autônomos ou empresas.
+   Não abordar: apostas/cassino/caixas misteriosas, conteúdo adulto, cigarro/vape, cripto especulativa,
+   só B2B, gigantes com agência fixa.
+   Se a startup não couber em nenhum dos três tipos, registrar como "Pausada (fora do perfil)" e não escrever.
 3. **Analisar cada uma:** o que faz, sinais (rodada, lançamento, redes fracas), decisor, e-mail público.
    Só registrar e-mail que aparece literalmente numa página pública, com a URL. Nunca inventar ou deduzir e-mail.
-4. **Dar nota de 0 a 100.** Abaixo de 60: registrar como "Descartada (nota baixa)" e não escrever.
+4. **Dar nota de 0 a 100**, pesando principalmente o quanto ela se parece com o case do tipo dela e o quanto rende humor. Abaixo de 60: registrar como "Descartada (nota baixa)" e não escrever.
 5. **Registrar TODAS as startups analisadas** na planilha (inclusive descartadas), com fonte.
 6. **Escrever as mensagens** para as qualificadas (estilo abaixo):
    - com e-mail público: criar **rascunho no Gmail** (nunca enviar direto), status "Rascunho no Gmail, aguardando aprovação";
